@@ -1,0 +1,21 @@
+{
+  "name": "灵感",
+  "short_name": "灵感",
+  "description": "随手记下你的每一个灵感",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f6fb",
+  "theme_color": "#7c6cf0",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
