@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7c6cf0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="灵感">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>灵感</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 列表页 ============ -->
+<section id="listPage" class="page active">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-star">✦</span>
+      <div>
+        <h1>灵感</h1>
+        <p class="subtitle" id="noteCount">还没有灵感，点右下角 + 记下第一个</p>
+      </div>
+    </div>
+    <button id="addBtn" class="add-btn" aria-label="新增灵感">＋</button>
+  </header>
+
+  <main class="list" id="noteList"></main>
+
+  <div id="emptyHint" class="empty-hint">
+    <div class="empty-star">✧</div>
+    <p>灵感来了就记下来</p>
+    <span>点右上角的 ＋ 开始</span>
+  </div>
+</section>
+
+<!-- ============ 详情页 ============ -->
+<section id="detailPage" class="page">
+  <header class="topbar detail-topbar">
+    <button id="backBtn" class="nav-btn">
+      <span class="arrow">‹</span> 返回
+    </button>
+    <h2 id="detailTitle">灵感</h2>
+    <button id="deleteBtn" class="nav-btn danger">删除</button>
+  </header>
+
+  <div class="detail-body">
+    <div id="musicBar" class="music-bar hidden">
+      <div class="music-info">
+        <span class="music-icon">♫</span>
+        <span id="musicName" class="music-name"></span>
+      </div>
+      <button id="playBtn" class="play-btn" aria-label="播放或暂停">▶</button>
+    </div>
+    <div id="playHint" class="play-hint hidden">音乐已就绪，点上面的 ▶ 播放</div>
+
+    <textarea id="contentInput" class="content-input"
+      placeholder="写下你的想法……" spellcheck="false"></textarea>
+
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+</section>
+
+<!-- ============ 新增弹窗 ============ -->
+<div id="addModal" class="modal hidden">
+  <div class="modal-mask" data-close></div>
+  <div class="modal-card">
+    <h3>新的灵感</h3>
+
+    <label class="field-label" for="titleInput">灵感名字</label>
+    <input id="titleInput" class="text-input" type="text"
+      placeholder="给它起个名字" maxlength="40">
+
+    <label class="field-label" for="musicInput">配一首音乐（可选）</label>
+    <label class="upload-box" for="musicInput">
+      <span class="upload-icon">♫</span>
+      <span id="uploadText">点这里选择音乐文件</span>
+      <input id="musicInput" type="file" accept="audio/*" hidden>
+    </label>
+    <p class="field-tip">进到这个灵感里，音乐会自动播放</p>
+
+    <div class="modal-actions">
+      <button class="btn ghost" data-close>取消</button>
+      <button class="btn primary" id="saveBtn">保存灵感</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
